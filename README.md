@@ -4,6 +4,8 @@
 
 The headline metric is the **thin-ice ratio**: perp open interest on Solana venues ÷ the USD liquidity in all of the token's Solana DEX pools. When perp OI is large compared with the spot liquidity behind the index, a few spot trades can move the index and set off liquidations. That was the setup behind the 2022 Mango Markets exploit. Long-tail tokens are where this ratio gets dangerous, so they are the focus.
 
+**Live demo: https://ciocan666-create.github.io/thin-ice/** (runs keyless on the public CoinGecko API; add a key in Settings for higher rate limits).
+
 No build step, no dependencies, no backend. It is a static page plus a Node CLI that share one core module (`src/core.js`).
 
 ![Risk radar](docs/screenshots/1-radar.png)
