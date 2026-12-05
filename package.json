@@ -1,0 +1,13 @@
+{
+  "name": "thin-ice",
+  "version": "0.1.0",
+  "description": "Risk radar for Solana perps: funding, basis, crowding and long-tail onchain liquidity. Data by CoinGecko API.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "scan": "node scan.mjs",
+    "test": "node --test test/core.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

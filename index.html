@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thin Ice · Risk radar for Solana perps</title>
+  <meta name="description" content="Live risk radar for perpetual futures on Solana venues (Phoenix, Pacifica, GMTrade, BULK): funding, basis, crowding and long-tail onchain liquidity. Data by CoinGecko API." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">❄</span>
+      <div>
+        <h1>Thin Ice</h1>
+        <p class="sub">Risk radar for Solana perps · built for the long tail</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="pill">Starting…</span>
+      <button id="btn-refresh" class="btn">↻ Refresh</button>
+      <button id="btn-settings" class="btn ghost">⚙ Data source</button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <nav class="toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="radar">Risk radar</button>
+      <button class="tab" data-tab="carry">Funding &amp; carry</button>
+      <button class="tab" data-tab="ice">Long-tail ice</button>
+      <button class="tab" data-tab="alerts">Alerts <span id="alert-count" class="badge"></span></button>
+      <button class="tab" data-tab="method">Method</button>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search WIF, JUP, MSTR…" />
+      <select id="cls">
+        <option value="all">All assets</option>
+        <option value="crypto">Crypto</option>
+        <option value="native">Solana-native tokens</option>
+        <option value="RWA">Stocks &amp; RWAs</option>
+      </select>
+      <select id="minoi">
+        <option value="0">Any OI</option>
+        <option value="10000" selected>OI ≥ $10k</option>
+        <option value="100000">OI ≥ $100k</option>
+        <option value="1000000">OI ≥ $1M</option>
+      </select>
+      <button id="btn-csv" class="btn ghost small">⇩ CSV</button>
+    </div>
+  </nav>
+
+  <main id="view"></main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <button class="close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h2>Data source</h2>
+      <p class="muted">Works with no key (CoinGecko public API, rate-limited). A key is stored only in this browser (localStorage) and sent only to CoinGecko.</p>
+      <label>CoinGecko access
+        <select id="s-plan">
+          <option value="public">Keyless public API</option>
+          <option value="demo">Demo key (free)</option>
+          <option value="pro">Pro / hackathon Analyst key</option>
+        </select>
+      </label>
+      <label>API key <input id="s-key" type="password" autocomplete="off" placeholder="CG-…" /></label>
+      <label>Solana RPC URL <input id="s-rpc" type="url" placeholder="https://solana-rpc.publicnode.com" /></label>
+      <label>Auto-refresh
+        <select id="s-auto">
+          <option value="0">Off</option>
+          <option value="120">Every 2 min</option>
+          <option value="300">Every 5 min</option>
+        </select>
+      </label>
+      <div class="row-end">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="save" id="s-save" class="btn">Save &amp; reload data</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · onchain via CoinGecko onchain/GeckoTerminal · mint accounts via Solana RPC</span>
+    <span>Built during the Long Tail / Perps &amp; Prediction Markets hackathons with AI assistance · open source · not financial advice</span>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
